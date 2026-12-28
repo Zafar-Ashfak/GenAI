@@ -2,7 +2,7 @@
 # temperature for focused responses, take a prompt from the user, send it to Gemini using LangChain's invoke() method, and
 # print the generated response.
 
-from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_groq import ChatGroq
 
 # To load APIs from environment variable
 from dotenv import load_dotenv
@@ -10,8 +10,8 @@ load_dotenv()
 
 
 def getllm():
-    return ChatGoogleGenerativeAI(
-    model="gemini-3.6-flash",
+    return ChatGroq(
+    model="",
     temperature=0.2)
 
 def main():
