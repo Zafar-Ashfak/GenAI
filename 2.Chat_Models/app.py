@@ -1,9 +1,9 @@
 import streamlit as st
-from langchain_huggingface import ChatHuggingFace, HuggingFaceEndpoint
-from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 from dotenv import load_dotenv
 
 load_dotenv()
+from langchain_ollama import ChatOllama
+from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 
 SYSTEM_PROMPT = """
 You are a helpful AI assistant.
@@ -16,13 +16,10 @@ Maintain a friendly and professional tone.
 
 @st.cache_resource
 def get_llm():
-    llm = HuggingFaceEndpoint(
-        repo_id="meta-llama/Llama-3.1-8B-Instruct",
-        task="text-generation",
-        temperature=0.2,
-        max_new_tokens=512,
+    return ChatOllama(
+        model="qwen3:4b",
+        temperature=0.5
     )
-    return ChatHuggingFace(llm=llm)
 
 
 st.title("Meta Assistant")
