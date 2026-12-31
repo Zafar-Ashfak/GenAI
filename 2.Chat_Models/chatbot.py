@@ -1,18 +1,11 @@
-from dotenv import load_dotenv
-load_dotenv()
-
-from langchain_huggingface import ChatHuggingFace, HuggingFaceEndpoint
+from langchain_ollama import ChatOllama
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 
+llm = ChatOllama(
+    model="qwen3:4b",
+    temperature=0.2
+)
 
-def getllm():
-   llm = HuggingFaceEndpoint(
-       repo_id="meta-llama/Llama-3.1-8B-Instruct",
-       task="text-generation",
-       temperature=0.2
-   )
-
-   return ChatHuggingFace(llm=llm)
 
 def main():
     mode = input(
@@ -35,7 +28,6 @@ def main():
     print("\n\nType exit or quit to close the chat!")
 
     print("What's in your mind")
-    chat_model = getllm()
 
     while True:
         prompt = input("You: ")
@@ -43,11 +35,12 @@ def main():
         if prompt == "exit" or prompt == "quit":
             break
 
-        response = chat_model.invoke(messages)
+        response = llm.invoke(messages)
         messages.append(AIMessage(content=response.content))
         print(f"Bot: {response.content}")
 
     print(f"__________________________________"
           f"\n\n\n{messages}")
+
 
 main()
