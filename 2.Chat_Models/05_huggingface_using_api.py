@@ -1,19 +1,29 @@
 # Import Hugging Face's endpoint and chat model classes through LangChain, load the Hugging Face API credentials from the .env
 # file, configure the GPT-OSS-20B model using HuggingFaceEndpoint, wrap it with ChatHuggingFace to use it as a chat model.
 
+from dotenv import load_dotenv
+
+load_dotenv()
 from langchain_huggingface import HuggingFaceEndpoint, ChatHuggingFace
 
-from dotenv import load_dotenv
-load_dotenv()
+def get_llm():
+    llm = HuggingFaceEndpoint(
+        repo_id="openai/gpt-oss-20b",
+        task='text-generation',
+        temperature=0.2
+    )
 
-llm = HuggingFaceEndpoint(
-    repo_id="openai/gpt-oss-20b",
-    temperature=0
-)
+    return ChatHuggingFace(llm=llm)
 
-model = ChatHuggingFace(llm = llm)
+def main():
+    print("Ask me anything?")
 
-response = model.invoke("Why we are facing RAM shortage now a days?")
+    prompt = input("You: ")
+    llm = get_llm()
+    response = llm.invoke(prompt)
+    print(response.content[0]["text"])
 
-print(response.content)
+if __name__ == '__main__':
+    main()
+
 
