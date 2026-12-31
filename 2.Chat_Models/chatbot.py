@@ -1,8 +1,9 @@
+from dotenv import load_dotenv
+load_dotenv()
+
 from langchain_huggingface import ChatHuggingFace, HuggingFaceEndpoint
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 
-from dotenv import load_dotenv
-load_dotenv()
 
 def getllm():
    llm = HuggingFaceEndpoint(
