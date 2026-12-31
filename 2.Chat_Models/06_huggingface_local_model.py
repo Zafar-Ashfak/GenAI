@@ -3,18 +3,24 @@
 
 from langchain_huggingface import ChatHuggingFace, HuggingFacePipeline
 
-print("Loading model...")
+def get_llm():
+    llm = HuggingFacePipeline.from_model_id(
+        model_id="TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+        task="text-generation",
+        pipeline_kwargs=dict(
+            temperature=0.2,
+            max_new_tokens=100
+        )
+    )
 
-llm = HuggingFacePipeline.from_model_id(
-    model_id="TinyLlama/TinyLlama-1.1B-Chat-v1.0",
-    task="text-generation"
-)
+    return ChatHuggingFace(llm=llm)
 
-print("Model loaded. Generating response...")
+def main():
+    print("Ask me anything?")
+    prompt = input("You: ")
+    llm = get_llm()
+    response = llm.invoke(prompt)
+    print(response.content)
 
-chat_model = ChatHuggingFace(llm=llm)
-
-response = chat_model.invoke("Tell me everything about apple company.")
-
-print("Response received:")
-print(response.content)
+if __name__ == '__main__':
+    main()
