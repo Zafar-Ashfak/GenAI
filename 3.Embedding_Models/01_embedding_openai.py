@@ -9,6 +9,15 @@ embedding_model = OpenAIEmbeddings(
 
 query = "I am learning LangChain."
 
-vector = embedding_model.embed_query(query)
+docs = [
+    "Free Palestine Free Palestine",
+    "All eyes on GAZA"
+    "Masjid-Al-Aqsa is Muslims mosque"
+]
 
+# Embed a single query
+vector = embedding_model.embed_query(query)
 print(vector)
+
+embedded_docs = embedding_model.embed_documents(docs)
+print(embedded_docs)
