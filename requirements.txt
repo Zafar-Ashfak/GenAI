@@ -1,4 +1,4 @@
-# LangChain Core
+# Langchain-Playground Core
 langchain
 langchain-core
 langchain-community
@@ -21,7 +21,7 @@ langchain-groq
 # MistralAI Interation
 langchain-mistralai
 
-# LangChain Ollama
+# Langchain-Playground Ollama
 langchain-ollama
 
 # HuggingFace Interation
@@ -41,3 +41,6 @@ requests
 # Streamlit UI
 streamlit
 rich
+
+# Graph
+grandalf
