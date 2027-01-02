@@ -1,4 +1,4 @@
-# Import Hugging Face's endpoint and chat model classes through LangChain, load the Hugging Face API credentials from the .env
+# Import Hugging Face's endpoint and chat model classes through Langchain-Playground, load the Hugging Face API credentials from the .env
 # file, configure the GPT-OSS-20B model using HuggingFaceEndpoint, wrap it with ChatHuggingFace to use it as a chat model.
 
 from dotenv import load_dotenv
