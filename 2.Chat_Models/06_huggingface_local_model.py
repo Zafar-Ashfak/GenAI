@@ -1,4 +1,4 @@
-# Load the TinyLlama model locally from Hugging Face using LangChain's HuggingFacePipeline, wrap it as a chat model with
+# Load the TinyLlama model locally from Hugging Face using Langchain-Playground's HuggingFacePipeline, wrap it as a chat model with
 # ChatHuggingFace, send a prompt to the locally running model using invoke(), and print the generated response.
 
 from langchain_huggingface import ChatHuggingFace, HuggingFacePipeline
