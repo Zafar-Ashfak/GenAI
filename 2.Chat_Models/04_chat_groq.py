@@ -1,5 +1,5 @@
-# Import the Groq chat model from LangChain, load the API key from the .env file, initialize the Groq model with a low
-# temperature for focused responses, take a prompt from the user, send it to Groq using LangChain's invoke() method, and
+# Import the Groq chat model from Langchain-Playground, load the API key from the .env file, initialize the Groq model with a low
+# temperature for focused responses, take a prompt from the user, send it to Groq using Langchain-Playground's invoke() method, and
 # print the generated response.
 
 from dotenv import load_dotenv
